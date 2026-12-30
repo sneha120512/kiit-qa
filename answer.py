@@ -1,10 +1,16 @@
+import os
+import streamlit as st
 from google import genai
 from google.genai import types
 from search import build_index, search
 
 MODEL = "gemini-3.1-flash-lite"
 
-client = genai.Client(http_options=types.HttpOptions(api_version="v1beta"))
+api_key = os.environ.get("GEMINI_API_KEY") or st.secrets["GEMINI_API_KEY"]
+client = genai.Client(
+    api_key=api_key,
+    http_options=types.HttpOptions(api_version="v1beta"),
+)
 
 def answer(question, model, index, chunks):
     found = search(question, model, index, chunks)
@@ -26,10 +32,4 @@ if __name__ == "__main__":
         question = input("\nAsk a question (or type quit): ")
         if question == "quit":
             break
-        try:
-            print(answer(question, model, index, chunks))
-        except Exception as error:
-            print("Error:", error)
-            print("\nModels your key can use:")
-            for m in client.models.list():
-                print(m.name)
+        print(answer(question, model, index, chunks))
