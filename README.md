@@ -14,8 +14,12 @@ This is an unofficial student project. Confirm fees and dates on the official KI
 ## Results (20 test questions)
 | Measure | Score |
 |---|---|
-| Right page found | X / Y |
-| Correct answers | Z / 20 |
+| Right page found (13 answerable questions) | 13 / 13 |
+| Correct answers | 19 / 20 |
+
+## Known limitation
+Fee tables lose their layout during text extraction. In testing, the app gave
+the wrong B.Tech Computer Science fee even though it found the right page.
 
 ## Problems I solved
 - Letters such as "ti" and "ft" were lost during text extraction.
